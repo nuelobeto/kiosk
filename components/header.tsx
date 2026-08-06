@@ -3,11 +3,12 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
-import { Search, ShoppingBag } from "lucide-react"
+import { Search } from "lucide-react"
 
 import { Container } from "@/components/container"
 import { MobileNav } from "@/components/mobile-nav"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { CartButton } from "@/features/cart/components/cart-button"
 import { buttonVariants } from "@/components/ui/button"
 import { mainNav } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
@@ -73,14 +74,7 @@ export const Header = () => {
             <Search />
           </Link>
           <ThemeToggle />
-          {/* TODO: show the line-item count once cart state exists. */}
-          <Link
-            href="/cart"
-            aria-label="Cart"
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
-          >
-            <ShoppingBag />
-          </Link>
+          <CartButton />
         </div>
       </Container>
     </header>

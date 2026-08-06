@@ -72,5 +72,8 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // The suite serves a production build over plain HTTP; WebKit drops Secure
+    // cookies on non-HTTPS origins, which would break every cart test.
+    env: { COOKIE_SECURE: "false" },
   },
 })

@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { AddToCartButton } from "@/features/cart/components/add-to-cart-button"
 import { cn } from "@/lib/utils"
 
 import type { Product } from "../types"
@@ -86,7 +86,7 @@ export const ProductPurchase = ({ product }: ProductPurchaseProps) => {
                     key={value}
                     className={cn(
                       "cursor-pointer rounded-lg border px-3 py-1.5 text-sm transition-colors",
-                      "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+                      "has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
                       checked
                         ? "border-foreground bg-foreground text-background"
                         : "border-border hover:bg-muted",
@@ -118,17 +118,10 @@ export const ProductPurchase = ({ product }: ProductPurchaseProps) => {
           </fieldset>
         ))}
 
-      <div className="space-y-2">
-        {/* TODO: wire to the cart module — cartLinesAdd with selectedVariant.id. */}
-        <Button size="lg" className="w-full px-4" disabled>
-          {inStock ? "Add to cart" : "Sold out"}
-        </Button>
-        {inStock && (
-          <p className="text-center text-xs text-muted-foreground">
-            Checkout is not wired up yet.
-          </p>
-        )}
-      </div>
+      <AddToCartButton
+        merchandiseId={selectedVariant?.id ?? null}
+        available={inStock}
+      />
     </div>
   )
 }
