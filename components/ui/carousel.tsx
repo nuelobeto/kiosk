@@ -58,14 +58,13 @@ function Carousel({
     },
     plugins
   )
-  const [canScrollPrev, setCanScrollPrev] = React.useState(false)
-  const [canScrollNext, setCanScrollNext] = React.useState(false)
+  // Embla owns the scroll state, so re-read it on render and use its events
+  // purely as a re-render trigger. Keeping it in useState would mean seeding
+  // that state with a setState inside an effect.
+  const [, onEmblaChange] = React.useReducer((count: number) => count + 1, 0)
 
-  const onSelect = React.useCallback((api: CarouselApi) => {
-    if (!api) return
-    setCanScrollPrev(api.canScrollPrev())
-    setCanScrollNext(api.canScrollNext())
-  }, [])
+  const canScrollPrev = api?.canScrollPrev() ?? false
+  const canScrollNext = api?.canScrollNext() ?? false
 
   const scrollPrev = React.useCallback(() => {
     api?.scrollPrev()
@@ -95,14 +94,14 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
-    api.on("reInit", onSelect)
-    api.on("select", onSelect)
+    api.on("reInit", onEmblaChange)
+    api.on("select", onEmblaChange)
 
     return () => {
-      api?.off("select", onSelect)
+      api.off("reInit", onEmblaChange)
+      api.off("select", onEmblaChange)
     }
-  }, [api, onSelect])
+  }, [api])
 
   return (
     <CarouselContext.Provider
