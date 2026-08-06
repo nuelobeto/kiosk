@@ -5,15 +5,22 @@ import type {
   ProductsResponse,
   ProductByHandleResponse,
   ProductsResult,
+  ProductSort,
 } from "./types"
 
 export async function getProducts(
   first = 20,
-  after?: string
+  after?: string,
+  sort?: ProductSort
 ): Promise<ProductsResult> {
   const data = await shopifyClient<ProductsResponse>({
     query: GET_PRODUCTS,
-    variables: { first, after },
+    variables: {
+      first,
+      after,
+      sortKey: sort?.sortKey,
+      reverse: sort?.reverse ?? false,
+    },
     revalidate: 60,
   })
 

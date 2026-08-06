@@ -11,7 +11,7 @@ export type NavGroup = {
 /** Primary nav, shown in the header and the mobile sheet. */
 export const mainNav: NavLink[] = [
   { label: "Shop all", href: "/products" },
-  { label: "New in", href: "/collections/new-in" },
+  { label: "New in", href: "/new-in" },
   { label: "Collections", href: "/collections" },
   { label: "About", href: "/about" },
 ]
@@ -21,7 +21,7 @@ export const footerNav: NavGroup[] = [
     title: "Shop",
     links: [
       { label: "Shop all", href: "/products" },
-      { label: "New in", href: "/collections/new-in" },
+      { label: "New in", href: "/new-in" },
       { label: "Collections", href: "/collections" },
       { label: "Gift cards", href: "/products/gift-card" },
     ],

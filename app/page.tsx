@@ -4,8 +4,7 @@ import { FeaturedProducts } from "@/components/landing/featured-products"
 import { Hero } from "@/components/landing/hero"
 import { Newsletter } from "@/components/landing/newsletter"
 import { ValueProps } from "@/components/landing/value-props"
-import { getProducts } from "@/features/products/services"
-import type { Product } from "@/features/products/types"
+import { loadProducts } from "@/features/products/load"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -14,23 +13,9 @@ export const metadata: Metadata = {
     "Shop our latest arrivals. Free shipping over $75 and 30-day returns.",
 }
 
-/**
- * The static sections of this page do not depend on Shopify, so a storefront
- * outage — or a CI build with no credentials — degrades to a product-less page
- * instead of failing the render. Logged, not swallowed silently.
- */
-async function loadProducts(): Promise<Product[]> {
-  try {
-    const { products } = await getProducts(20)
-    return products
-  } catch (error) {
-    console.error("[landing] could not load products from Shopify:", error)
-    return []
-  }
-}
-
 export default async function Page() {
-  const products = await loadProducts()
+  // Degrades rather than failing: the static sections do not need Shopify.
+  const { products } = await loadProducts({ first: 20, label: "landing" })
 
   return (
     <>

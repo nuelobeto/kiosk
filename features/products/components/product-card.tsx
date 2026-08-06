@@ -28,7 +28,7 @@ export const ProductCard = ({
       href={`/products/${product.handle}`}
       className={cn("group block", className)}
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
+      <div className="relative aspect-square overflow-hidden rounded-xl border bg-muted">
         {product.featuredImage ? (
           <Image
             src={product.featuredImage.url}

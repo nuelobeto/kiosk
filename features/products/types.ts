@@ -34,6 +34,14 @@ export type Product = {
   variants?: { edges: { node: ProductVariant }[] }
 }
 
+/** Subset of Shopify's ProductSortKeys that the storefront actually uses. */
+export type ProductSortKey = "CREATED_AT" | "BEST_SELLING" | "PRICE" | "TITLE"
+
+export type ProductSort = {
+  sortKey: ProductSortKey
+  reverse?: boolean
+}
+
 export type PageInfo = {
   hasNextPage: boolean
   endCursor: string | null
