@@ -1,0 +1,20 @@
+import { NextResponse } from "next/server"
+import { getProductByHandle } from "@/features/products/services"
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ handle: string }> }
+) {
+  const { handle } = await params
+
+  try {
+    const product = await getProductByHandle(handle)
+    if (!product) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 })
+    }
+    return NextResponse.json({ product })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Unknown error"
+    return NextResponse.json({ error: message }, { status: 500 })
+  }
+}
