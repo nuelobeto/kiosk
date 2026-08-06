@@ -5,14 +5,18 @@ import { Hero } from "@/components/landing/hero"
 import { Newsletter } from "@/components/landing/newsletter"
 import { ShopByCollection } from "@/components/landing/shop-by-collection"
 import { ValueProps } from "@/components/landing/value-props"
+import { StructuredData } from "@/components/structured-data"
 import { loadCollections } from "@/features/collections/load"
+import { storeJsonLd } from "@/features/products/structured-data"
 import { loadProducts } from "@/features/products/load"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Kiosk — Modern essentials, thoughtfully made",
+  // Absolute: the landing page should not read "Kiosk · Kiosk".
+  title: { absolute: "Kiosk — Modern essentials, thoughtfully made" },
   description:
     "Shop our latest arrivals. Free shipping over $75 and 30-day returns.",
+  alternates: { canonical: "/" },
 }
 
 export default async function Page() {
@@ -24,6 +28,7 @@ export default async function Page() {
 
   return (
     <>
+      <StructuredData data={storeJsonLd()} />
       <Header />
       <main className="pt-16">
         <Hero product={products[0]} />

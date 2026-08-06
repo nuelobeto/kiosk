@@ -9,6 +9,12 @@ import { loadCollections } from "@/features/collections/load"
 export const metadata: Metadata = {
   title: "Collections",
   description: "Browse the range by collection.",
+  alternates: { canonical: "/collections" },
+  openGraph: {
+    title: "Collections",
+    description: "Browse the range by collection.",
+    url: "/collections",
+  },
 }
 
 export default async function CollectionsPage() {

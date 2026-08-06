@@ -16,6 +16,7 @@ import { formatPrice } from "@/features/products/utils"
 export const metadata: Metadata = {
   title: "Account",
   description: "Your account and order history.",
+  robots: { index: false, follow: false },
 }
 
 // Reads the session cookie, so there is nothing to prerender.

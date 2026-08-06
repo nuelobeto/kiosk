@@ -20,11 +20,23 @@ export async function generateMetadata({
 
   if (!collection) return { title: "Collection not found" }
 
+  const description =
+    collection.description.slice(0, 155) ||
+    `Shop the ${collection.title} collection.`
+  const path = `/collections/${handle}`
+
   return {
     title: collection.title,
-    description:
-      collection.description.slice(0, 155) ||
-      `Shop the ${collection.title} collection.`,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: collection.title,
+      description,
+      url: path,
+      images: collection.image
+        ? [{ url: collection.image.url, alt: collection.title }]
+        : undefined,
+    },
   }
 }
 

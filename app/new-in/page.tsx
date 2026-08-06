@@ -8,6 +8,12 @@ import { loadProducts } from "@/features/products/load"
 export const metadata: Metadata = {
   title: "New in",
   description: "The latest arrivals, newest first.",
+  alternates: { canonical: "/new-in" },
+  openGraph: {
+    title: "New in",
+    description: "The latest arrivals, newest first.",
+    url: "/new-in",
+  },
 }
 
 type PageProps = {

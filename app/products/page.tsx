@@ -8,6 +8,12 @@ import { loadProducts } from "@/features/products/load"
 export const metadata: Metadata = {
   title: "Shop all",
   description: "Browse every piece in the Kiosk range.",
+  alternates: { canonical: "/products" },
+  openGraph: {
+    title: "Shop all",
+    description: "Browse every piece in the Kiosk range.",
+    url: "/products",
+  },
 }
 
 type PageProps = {
