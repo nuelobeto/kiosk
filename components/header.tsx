@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
-import { Search } from "lucide-react"
+import { Search, User } from "lucide-react"
 
 import { Container } from "@/components/container"
 import { MobileNav } from "@/components/mobile-nav"
@@ -72,6 +72,13 @@ export const Header = () => {
             className={buttonVariants({ variant: "ghost", size: "icon" })}
           >
             <Search />
+          </Link>
+          <Link
+            href="/account"
+            aria-label="Account"
+            className={buttonVariants({ variant: "ghost", size: "icon" })}
+          >
+            <User />
           </Link>
           <ThemeToggle />
           <CartButton />
