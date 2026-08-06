@@ -2,13 +2,19 @@ import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
+import { makeCollections } from "@/features/collections/fixtures"
 import { makeProducts } from "@/features/products/fixtures"
 
 // Mocked so the tests never reach the Storefront API.
 const getProducts = vi.fn()
+const getCollections = vi.fn()
 
 vi.mock("@/features/products/services", () => ({
   getProducts: (...args: unknown[]) => getProducts(...args),
+}))
+
+vi.mock("@/features/collections/services", () => ({
+  getCollections: (...args: unknown[]) => getCollections(...args),
 }))
 
 const { default: Page } = await import("./page")
@@ -18,8 +24,14 @@ const renderPage = async () => render(await Page())
 describe("landing page", () => {
   beforeEach(() => {
     getProducts.mockReset()
+    getCollections.mockReset()
     getProducts.mockResolvedValue({
       products: makeProducts(9),
+      hasNextPage: false,
+      endCursor: null,
+    })
+    getCollections.mockResolvedValue({
+      collections: makeCollections(4),
       hasNextPage: false,
       endCursor: null,
     })
@@ -90,6 +102,35 @@ describe("landing page", () => {
     expect(consoleError).toHaveBeenCalled()
 
     consoleError.mockRestore()
+  })
+
+  it("shows three collection tiles linking to their pages", async () => {
+    await renderPage()
+
+    const section = screen
+      .getByRole("heading", { name: "Shop by collection" })
+      .closest("section")
+
+    expect(
+      within(section!).getAllByRole("link", { name: /^Collection \d+/ })
+    ).toHaveLength(3)
+    expect(
+      within(section!).getByRole("link", { name: /^Collection 1/ })
+    ).toHaveAttribute("href", "/collections/collection-1")
+  })
+
+  it("hides the collection section when there are none", async () => {
+    getCollections.mockResolvedValue({
+      collections: [],
+      hasNextPage: false,
+      endCursor: null,
+    })
+
+    await renderPage()
+
+    expect(
+      screen.queryByRole("heading", { name: "Shop by collection" })
+    ).not.toBeInTheDocument()
   })
 
   it("renders the value props and newsletter sections", async () => {

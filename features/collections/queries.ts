@@ -20,6 +20,20 @@ export const GET_COLLECTIONS = /* GraphQL */ `
       edges {
         node {
           ...CollectionFields
+          # Merchants often leave collection images unset. The first product's
+          # image stands in so tiles are never blank.
+          products(first: 1) {
+            edges {
+              node {
+                featuredImage {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+          }
         }
       }
       pageInfo {
