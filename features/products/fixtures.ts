@@ -1,6 +1,6 @@
 // Test fixtures for the products feature. Not imported by app code.
 
-import type { Product } from "./types"
+import type { Product, ProductVariant } from "./types"
 
 export function makeProduct(overrides: Partial<Product> = {}): Product {
   const id = overrides.id ?? "gid://shopify/Product/1"
@@ -23,6 +23,54 @@ export function makeProduct(overrides: Partial<Product> = {}): Product {
     },
     ...overrides,
   }
+}
+
+export function makeVariant(
+  overrides: Partial<ProductVariant> = {}
+): ProductVariant {
+  return {
+    id: "gid://shopify/ProductVariant/1",
+    title: "Default Title",
+    availableForSale: true,
+    price: { amount: "120.00", currencyCode: "USD" },
+    compareAtPrice: null,
+    // What Shopify returns for a product with no real options.
+    selectedOptions: [{ name: "Title", value: "Default Title" }],
+    ...overrides,
+  }
+}
+
+type SizeSpec = {
+  value: string
+  amount: string
+  availableForSale?: boolean
+  compareAtPrice?: string
+}
+
+/** A product with one "Size" option, for exercising variant selection. */
+export function makeSizedProduct(
+  sizes: SizeSpec[] = [
+    { value: "S", amount: "120.00" },
+    { value: "M", amount: "130.00", availableForSale: false },
+    { value: "L", amount: "140.00" },
+  ]
+): Product {
+  return makeProduct({
+    variants: {
+      edges: sizes.map((size, i) => ({
+        node: makeVariant({
+          id: `gid://shopify/ProductVariant/${i + 1}`,
+          title: size.value,
+          availableForSale: size.availableForSale ?? true,
+          price: { amount: size.amount, currencyCode: "USD" },
+          compareAtPrice: size.compareAtPrice
+            ? { amount: size.compareAtPrice, currencyCode: "USD" }
+            : null,
+          selectedOptions: [{ name: "Size", value: size.value }],
+        }),
+      })),
+    },
+  })
 }
 
 export function makeProducts(count: number): Product[] {

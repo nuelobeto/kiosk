@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
 import type { Product } from "../types"
-import { formatPrice } from "../utils"
+import { formatPrice, isOnSale } from "../utils"
 
 type ProductCardProps = {
   product: Product
@@ -21,10 +21,7 @@ export const ProductCard = ({
 }: ProductCardProps) => {
   const price = product.priceRange.minVariantPrice
   const compareAt = product.compareAtPriceRange?.minVariantPrice
-  // Shopify returns 0 here when no compare-at price is set.
-  const onSale = compareAt
-    ? Number(compareAt.amount) > Number(price.amount)
-    : false
+  const onSale = isOnSale(price, compareAt)
 
   return (
     <Link
