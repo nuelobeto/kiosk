@@ -1,11 +1,20 @@
-const domain = process.env.SHOPIFY_STORE_DOMAIN
-const token = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN
-const apiVersion = process.env.SHOPIFY_STOREFRONT_API_VERSION ?? "2026-01"
+// Resolved per call rather than at module scope: importing this module must
+// not throw. Next collects page data by importing every route, so a top-level
+// throw here fails the whole build for routes that never call Shopify.
+function getConfig() {
+  const domain = process.env.SHOPIFY_STORE_DOMAIN
+  const token = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN
+  // `||` not `??`: an env var set to "" should fall back, not produce a bad URL.
+  const apiVersion = process.env.SHOPIFY_STOREFRONT_API_VERSION || "2026-01"
 
-if (!domain) throw new Error("Missing SHOPIFY_STORE_DOMAIN")
-if (!token) throw new Error("Missing SHOPIFY_STOREFRONT_ACCESS_TOKEN")
+  if (!domain) throw new Error("Missing SHOPIFY_STORE_DOMAIN")
+  if (!token) throw new Error("Missing SHOPIFY_STOREFRONT_ACCESS_TOKEN")
 
-const endpoint = `https://${domain}/api/${apiVersion}/graphql.json`
+  return {
+    token,
+    endpoint: `https://${domain}/api/${apiVersion}/graphql.json`,
+  }
+}
 
 export type ShopifyFetchOptions<V> = {
   query: string
@@ -25,11 +34,13 @@ export async function shopifyClient<T, V = Record<string, unknown>>({
   cache = "force-cache",
   revalidate,
 }: ShopifyFetchOptions<V>): Promise<T> {
+  const { endpoint, token } = getConfig()
+
   const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Shopify-Storefront-Private-Token": token as string,
+      "Shopify-Storefront-Private-Token": token,
     },
     body: JSON.stringify({ query, variables }),
     cache,

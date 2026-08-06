@@ -4,8 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { makeProducts } from "@/features/products/fixtures"
 
-// Mocked before importing the page: the real service module reads Shopify env
-// vars at import time and would throw here.
+// Mocked so the tests never reach the Storefront API.
 const getProducts = vi.fn()
 
 vi.mock("@/features/products/services", () => ({
@@ -70,6 +69,27 @@ describe("landing page", () => {
       .closest("section")
     const links = within(grid!).getAllByRole("link", { name: /^Product \d+/ })
     expect(links).toHaveLength(8)
+  })
+
+  it("degrades to a product-less page when the storefront request fails", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {})
+    getProducts.mockRejectedValue(new Error("Missing SHOPIFY_STORE_DOMAIN"))
+
+    await renderPage()
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /essentials worth keeping/i,
+      })
+    ).toBeInTheDocument()
+    expect(screen.getByText(/add a hero image/i)).toBeInTheDocument()
+    expect(
+      screen.queryByRole("heading", { name: "Featured" })
+    ).not.toBeInTheDocument()
+    expect(consoleError).toHaveBeenCalled()
+
+    consoleError.mockRestore()
   })
 
   it("renders the value props and newsletter sections", async () => {
