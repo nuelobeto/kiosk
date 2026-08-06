@@ -1,5 +1,5 @@
-import { getProducts } from "./services"
-import type { ProductSort, ProductsResult } from "./types"
+import { getProducts, type GetProductsOptions } from "./services"
+import type { ProductsResult } from "./types"
 
 export const PAGE_SIZE = 24
 
@@ -9,10 +9,7 @@ const EMPTY: ProductsResult = {
   endCursor: null,
 }
 
-type LoadProductsOptions = {
-  after?: string
-  first?: number
-  sort?: ProductSort
+type LoadProductsOptions = GetProductsOptions & {
   /** Used only to label the log line. */
   label?: string
 }
@@ -23,13 +20,12 @@ type LoadProductsOptions = {
  * swallowed silently.
  */
 export async function loadProducts({
-  after,
-  first = PAGE_SIZE,
-  sort,
   label = "products",
+  first = PAGE_SIZE,
+  ...options
 }: LoadProductsOptions = {}): Promise<ProductsResult> {
   try {
-    return await getProducts(first, after, sort)
+    return await getProducts({ first, ...options })
   } catch (error) {
     console.error(`[${label}] could not load products from Shopify:`, error)
     return EMPTY

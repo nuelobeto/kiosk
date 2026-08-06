@@ -16,6 +16,10 @@ type ProductListingProps = {
   basePath: string
   /** Cursor the current page was loaded with, if any. */
   after?: string
+  /** Extra query params to preserve across pagination, e.g. a search term. */
+  params?: Record<string, string>
+  /** Drop to 2 when the host page already owns the h1. */
+  headingLevel?: 1 | 2
   emptyMessage?: string
 }
 
@@ -27,16 +31,29 @@ export const ProductListing = ({
   endCursor,
   basePath,
   after,
+  params,
+  headingLevel = 1,
   emptyMessage = "Products will appear here as soon as the store is stocked.",
 }: ProductListingProps) => {
+  const Heading = headingLevel === 2 ? "h2" : "h1"
   const isEmpty = products.length === 0
+
+  // Pagination has to carry any other params along, or a search term is lost
+  // the moment you page forward.
+  const hrefFor = (cursor?: string) => {
+    const search = new URLSearchParams(params)
+    if (cursor) search.set("after", cursor)
+    const qs = search.toString()
+
+    return qs ? `${basePath}?${qs}` : basePath
+  }
 
   return (
     <Container className="py-8 md:py-12">
       <div className="max-w-xl">
-        <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">
+        <Heading className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">
           {title}
-        </h1>
+        </Heading>
         <p className="mt-3 text-sm text-muted-foreground">{description}</p>
       </div>
 
@@ -50,7 +67,7 @@ export const ProductListing = ({
           </p>
           {after && (
             <Link
-              href={basePath}
+              href={hrefFor()}
               className={buttonVariants({
                 variant: "outline",
                 className: "mt-6",
@@ -71,7 +88,7 @@ export const ProductListing = ({
         >
           {after && (
             <Link
-              href={basePath}
+              href={hrefFor()}
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               Back to the start
@@ -79,7 +96,7 @@ export const ProductListing = ({
           )}
           {hasNextPage && endCursor && (
             <Link
-              href={`${basePath}?after=${encodeURIComponent(endCursor)}`}
+              href={hrefFor(endCursor)}
               className={buttonVariants({ size: "lg" })}
             >
               Next page

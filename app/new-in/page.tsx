@@ -27,7 +27,7 @@ export default async function NewInPage({ searchParams }: PageProps) {
   return (
     <>
       <Header />
-      <main className="pt-16">
+      <main className="min-h-svh pt-16">
         <ProductListing
           title="New in"
           description="The latest additions to the range, freshest first."

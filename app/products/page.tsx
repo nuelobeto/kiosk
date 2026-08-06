@@ -21,7 +21,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
   return (
     <>
       <Header />
-      <main className="pt-16">
+      <main className="min-h-svh pt-16">
         <ProductListing
           title="Shop all"
           description="Every piece in the range, newest first."
