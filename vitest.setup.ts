@@ -25,6 +25,15 @@ vi.mock("@/features/cart/context", () => ({
   }),
 }))
 
+/**
+ * The footer is an async server component, which React Testing Library cannot
+ * render inside another component's tree. Page tests are not about the footer;
+ * footer.test.tsx unmocks this and awaits it directly.
+ */
+vi.mock("@/components/footer", () => ({
+  Footer: () => null,
+}))
+
 afterEach(() => {
   cleanup()
 })

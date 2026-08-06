@@ -7,7 +7,8 @@ const results = (page: import("@playwright/test").Page) =>
 test.describe("search", () => {
   test("is reachable from the header", async ({ page }) => {
     await page.goto("/")
-    await page.getByRole("link", { name: "Search" }).click()
+    // Scoped to the header: the footer also links to /search.
+    await page.getByRole("banner").getByRole("link", { name: "Search" }).click()
 
     await expect(page).toHaveURL(/\/search$/)
     await expect(
