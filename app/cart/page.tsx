@@ -17,6 +17,8 @@ import { formatPrice } from "@/features/products/utils"
 export const metadata: Metadata = {
   title: "Cart",
   description: "Review the items in your cart.",
+  // Per-shopper page: nothing here belongs in an index.
+  robots: { index: false, follow: true },
 }
 
 // The cart is per-shopper and read from a cookie, so there is nothing to

@@ -11,6 +11,9 @@ import { loadProducts } from "@/features/products/load"
 export const metadata: Metadata = {
   title: "Search",
   description: "Search the Kiosk range.",
+  alternates: { canonical: "/search" },
+  // Result pages are thin and infinite; keep them out of the index.
+  robots: { index: false, follow: true },
 }
 
 type PageProps = {
