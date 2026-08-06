@@ -28,8 +28,18 @@ const PRODUCT_FRAGMENT = /* GraphQL */ `
 
 export const GET_PRODUCTS = /* GraphQL */ `
   ${PRODUCT_FRAGMENT}
-  query GetProducts($first: Int!, $after: String) {
-    products(first: $first, after: $after) {
+  query GetProducts(
+    $first: Int!
+    $after: String
+    $sortKey: ProductSortKeys
+    $reverse: Boolean
+  ) {
+    products(
+      first: $first
+      after: $after
+      sortKey: $sortKey
+      reverse: $reverse
+    ) {
       edges {
         node {
           ...ProductFields

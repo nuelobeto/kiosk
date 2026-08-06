@@ -39,13 +39,13 @@ describe("shop all page", () => {
   it("requests a full page of products", async () => {
     await renderPage()
 
-    expect(getProducts).toHaveBeenCalledWith(24, undefined)
+    expect(getProducts).toHaveBeenCalledWith(24, undefined, undefined)
   })
 
   it("passes the cursor through when paginating", async () => {
     await renderPage("cursor-abc")
 
-    expect(getProducts).toHaveBeenCalledWith(24, "cursor-abc")
+    expect(getProducts).toHaveBeenCalledWith(24, "cursor-abc", undefined)
   })
 
   it("links to the next page with an encoded cursor", async () => {
