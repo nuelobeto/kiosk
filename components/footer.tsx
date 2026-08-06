@@ -1,16 +1,36 @@
 import Link from "next/link"
 
 import { Container } from "@/components/container"
-import { footerNav, legalNav } from "@/lib/navigation"
+import { loadCollections } from "@/features/collections/load"
+import { loadShop } from "@/features/shop/load"
+import { publishedPolicies } from "@/features/shop/services"
+import { accountNav, footerNav } from "@/lib/navigation"
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site"
 
-// lucide-react v1 no longer ships brand icons, so these are text links.
-const socials = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "YouTube", href: "https://youtube.com" },
-  { label: "TikTok", href: "https://tiktok.com" },
-]
+export const Footer = async () => {
+  // Both degrade to empty rather than taking the footer down with them.
+  const [shop, { collections }] = await Promise.all([
+    loadShop(),
+    loadCollections({ first: 4, label: "footer" }),
+  ])
 
-export const Footer = () => {
+  const policies = publishedPolicies(shop)
+  const groups = [
+    ...footerNav,
+    ...(collections.length > 0
+      ? [
+          {
+            title: "Collections",
+            links: collections.map((collection) => ({
+              label: collection.title,
+              href: `/collections/${collection.handle}`,
+            })),
+          },
+        ]
+      : []),
+    accountNav,
+  ]
+
   return (
     <footer className="border-t bg-muted/40">
       <Container className="py-12 md:py-16">
@@ -21,30 +41,15 @@ export const Footer = () => {
               href="/"
               className="font-heading text-lg font-semibold tracking-tight"
             >
-              Kiosk
+              {shop?.name ?? SITE_NAME}
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Modern essentials, thoughtfully made and built to outlast the
-              season.
+              {shop?.description || SITE_DESCRIPTION}
             </p>
-            <ul className="mt-4 flex items-center gap-4">
-              {socials.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Link columns */}
-          {footerNav.map((group) => (
+          {groups.map((group) => (
             <nav key={group.title} aria-labelledby={`footer-${group.title}`}>
               <h3 id={`footer-${group.title}`} className="text-sm font-medium">
                 {group.title}
@@ -67,20 +72,25 @@ export const Footer = () => {
 
         <div className="mt-12 flex flex-col-reverse gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Kiosk. All rights reserved.
+            © {new Date().getFullYear()} {shop?.name ?? SITE_NAME}. All rights
+            reserved.
           </p>
-          <ul className="flex items-center gap-4">
-            {legalNav.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+
+          {/* Shopify hosts these, and only publishes the ones that are set. */}
+          {policies.length > 0 && (
+            <ul className="flex flex-wrap items-center gap-4">
+              {policies.map((policy) => (
+                <li key={policy.url}>
+                  <a
+                    href={policy.url}
+                    className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {policy.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Container>
     </footer>

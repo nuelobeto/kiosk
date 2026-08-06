@@ -29,7 +29,8 @@ test.describe("cart", () => {
     await page.context().addInitScript(() => {})
     await page.goto("/")
 
-    const link = page.getByRole("link", { name: /^Cart/ })
+    // Scoped to the header: the footer also links to /cart.
+    const link = page.getByRole("banner").getByRole("link", { name: /^Cart/ })
     await expect(link).toHaveAttribute("href", "/cart")
   })
 

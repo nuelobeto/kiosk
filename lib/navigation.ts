@@ -13,7 +13,6 @@ export const mainNav: NavLink[] = [
   { label: "Shop all", href: "/products" },
   { label: "New in", href: "/new-in" },
   { label: "Collections", href: "/collections" },
-  { label: "About", href: "/about" },
 ]
 
 export const footerNav: NavGroup[] = [
@@ -26,27 +25,18 @@ export const footerNav: NavGroup[] = [
       { label: "Gift cards", href: "/products/gift-card" },
     ],
   },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Journal", href: "/journal" },
-      { label: "Stockists", href: "/stockists" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Support",
-    links: [
-      { label: "Shipping", href: "/shipping" },
-      { label: "Returns", href: "/returns" },
-      { label: "FAQ", href: "/faq" },
-      { label: "Track order", href: "/orders" },
-    ],
-  },
 ]
 
-export const legalNav: NavLink[] = [
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-]
+/**
+ * Every destination below exists. Content pages (about, FAQ, returns) are
+ * deliberately absent until they are built — a footer full of 404s is worse
+ * than a short one. Legal links come from the shop's published policies.
+ */
+export const accountNav: NavGroup = {
+  title: "Your account",
+  links: [
+    { label: "Sign in", href: "/account" },
+    { label: "Cart", href: "/cart" },
+    { label: "Search", href: "/search" },
+  ],
+}
