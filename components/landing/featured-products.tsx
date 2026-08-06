@@ -2,7 +2,7 @@ import Link from "next/link"
 
 import { Container } from "@/components/container"
 import { buttonVariants } from "@/components/ui/button"
-import { ProductCard } from "@/features/products/components/product-card"
+import { ProductGrid } from "@/features/products/components/product-grid"
 import type { Product } from "@/features/products/types"
 
 type FeaturedProductsProps = {
@@ -36,12 +36,8 @@ export const FeaturedProducts = ({
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-          {/* No priority images here — the hero image is the LCP element. */}
-          {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {/* No priority images here — the hero image is the LCP element. */}
+        <ProductGrid products={featured} />
       </Container>
     </section>
   )
