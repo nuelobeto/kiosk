@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main className="pt-16">
+      <main className="min-h-svh pt-16">
         <Container className="py-8 md:py-12">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm">
             <ol className="flex items-center gap-2 text-muted-foreground">

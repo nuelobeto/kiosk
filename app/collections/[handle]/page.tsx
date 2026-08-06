@@ -40,7 +40,7 @@ export default async function CollectionPage({
   return (
     <>
       <Header />
-      <main className="pt-16">
+      <main className="min-h-svh pt-16">
         <ProductListing
           title={collection.title}
           description={

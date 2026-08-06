@@ -8,16 +8,26 @@ import type {
   ProductSort,
 } from "./types"
 
-export async function getProducts(
-  first = 20,
-  after?: string,
+export type GetProductsOptions = {
+  first?: number
+  after?: string
   sort?: ProductSort
-): Promise<ProductsResult> {
+  /** Shopify search syntax, e.g. "merino" or "tag:new". */
+  search?: string
+}
+
+export async function getProducts({
+  first = 20,
+  after,
+  sort,
+  search,
+}: GetProductsOptions = {}): Promise<ProductsResult> {
   const data = await shopifyClient<ProductsResponse>({
     query: GET_PRODUCTS,
     variables: {
       first,
       after,
+      query: search,
       sortKey: sort?.sortKey,
       reverse: sort?.reverse ?? false,
     },
@@ -37,10 +47,10 @@ export async function getAllProducts(): Promise<Product[]> {
   let after: string | null = null
 
   do {
-    const { products, hasNextPage, endCursor } = await getProducts(
-      100,
-      after ?? undefined
-    )
+    const { products, hasNextPage, endCursor } = await getProducts({
+      first: 100,
+      after: after ?? undefined,
+    })
     all.push(...products)
     after = hasNextPage ? endCursor : null
   } while (after)

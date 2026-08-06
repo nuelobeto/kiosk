@@ -28,18 +28,20 @@ describe("new in page", () => {
   it("asks Shopify for the newest products first", async () => {
     await renderPage()
 
-    expect(getProducts).toHaveBeenCalledWith(24, undefined, {
-      sortKey: "CREATED_AT",
-      reverse: true,
+    expect(getProducts).toHaveBeenCalledWith({
+      first: 24,
+      after: undefined,
+      sort: { sortKey: "CREATED_AT", reverse: true },
     })
   })
 
   it("keeps the sort when paginating", async () => {
     await renderPage("cursor-abc")
 
-    expect(getProducts).toHaveBeenCalledWith(24, "cursor-abc", {
-      sortKey: "CREATED_AT",
-      reverse: true,
+    expect(getProducts).toHaveBeenCalledWith({
+      first: 24,
+      after: "cursor-abc",
+      sort: { sortKey: "CREATED_AT", reverse: true },
     })
   })
 

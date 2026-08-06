@@ -17,7 +17,7 @@ export default async function CollectionsPage() {
   return (
     <>
       <Header />
-      <main className="pt-16">
+      <main className="min-h-svh pt-16">
         <Container className="py-8 md:py-12">
           <div className="max-w-xl">
             <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">
