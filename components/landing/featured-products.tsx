@@ -30,6 +30,8 @@ export const FeaturedProducts = ({
           </h2>
           <Link
             href="/products"
+            // Distinguishes it from the collections section's "View all".
+            aria-label="View all products"
             className={buttonVariants({ variant: "ghost", size: "sm" })}
           >
             View all

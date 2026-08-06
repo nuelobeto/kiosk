@@ -3,7 +3,9 @@ import { Header } from "@/components/header"
 import { FeaturedProducts } from "@/components/landing/featured-products"
 import { Hero } from "@/components/landing/hero"
 import { Newsletter } from "@/components/landing/newsletter"
+import { ShopByCollection } from "@/components/landing/shop-by-collection"
 import { ValueProps } from "@/components/landing/value-props"
+import { loadCollections } from "@/features/collections/load"
 import { loadProducts } from "@/features/products/load"
 import { Metadata } from "next"
 
@@ -15,7 +17,10 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   // Degrades rather than failing: the static sections do not need Shopify.
-  const { products } = await loadProducts({ first: 20, label: "landing" })
+  const [{ products }, { collections }] = await Promise.all([
+    loadProducts({ first: 20, label: "landing" }),
+    loadCollections({ first: 6, label: "landing" }),
+  ])
 
   return (
     <>
@@ -23,6 +28,7 @@ export default async function Page() {
       <main className="pt-16">
         <Hero product={products[0]} />
         <FeaturedProducts products={products.slice(1)} />
+        <ShopByCollection collections={collections} />
         <ValueProps />
         <Newsletter />
       </main>

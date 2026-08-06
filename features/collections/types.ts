@@ -16,9 +16,14 @@ export type CollectionWithProducts = Collection & {
   endCursor: string | null
 }
 
+/** Raw node from GET_COLLECTIONS, before the image fallback is applied. */
+type CollectionNode = Collection & {
+  products?: { edges: { node: { featuredImage: Image | null } }[] }
+}
+
 export type CollectionsResponse = {
   collections: {
-    edges: { node: Collection }[]
+    edges: { node: CollectionNode }[]
     pageInfo: PageInfo
   }
 }

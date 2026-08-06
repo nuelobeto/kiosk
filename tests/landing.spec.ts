@@ -40,10 +40,9 @@ test.describe("landing page", () => {
     test.skip((await featured.count()) === 0, "storefront returned no products")
 
     await expect(featured).toBeVisible()
-    await expect(page.getByRole("link", { name: /view all/i })).toHaveAttribute(
-      "href",
-      "/products"
-    )
+    await expect(
+      page.getByRole("link", { name: "View all products" })
+    ).toHaveAttribute("href", "/products")
   })
 
   test("header gains a solid background once the page is scrolled", async ({

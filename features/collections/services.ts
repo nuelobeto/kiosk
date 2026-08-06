@@ -18,7 +18,17 @@ export async function getCollections(
   })
 
   return {
-    collections: data.collections.edges.map((e) => e.node),
+    collections: data.collections.edges.map(({ node }) => {
+      const { products, ...collection } = node
+
+      return {
+        ...collection,
+        // Collection images are optional in Shopify admin; fall back to the
+        // first product so the tile still has artwork.
+        image:
+          collection.image ?? products?.edges[0]?.node.featuredImage ?? null,
+      }
+    }),
     hasNextPage: data.collections.pageInfo.hasNextPage,
     endCursor: data.collections.pageInfo.endCursor,
   }
